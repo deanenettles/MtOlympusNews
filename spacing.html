@@ -130,6 +130,13 @@
                 Line-Height (Leading): <span id="lineHeightValue">1.2</span>
                 <input type="range" id="lineHeight" min=".75" max="3" step="0.025" value="1.2">
             </label>
+            
+            <!-- Line length of the sample paragraph, in ch (width of the "0" glyph) -->
+            <label>
+                Characters per Line: <span id="charsPerLineValue">72</span>
+                <input type="range" id="charsPerLine" min="10" max="120" step="1" value="72">
+            </label>
+
 
             <!-- Horizontal space between characters (in em) -->
             <label>
@@ -142,6 +149,13 @@
                 Word-Spacing: <span id="wordSpacingValue">0em</span>
                 <input type="range" id="wordSpacing" min="-0.2" max="1" step="0.01" value="0">
             </label>
+
+            <!-- First line indent (in em; ) -->
+            <label>
+                Text-Indent: <span id="textIndentValue">0em</span>
+                <input type="range" id="textIndent" min="-3" max="6" step="0.1" value="0">
+            </label>
+            
             <!-- Sets font-kerning on the sample paragraph: none, normal, or auto -->
             <fieldset class="radio-group">
                 <legend>Font-Kerning:</legend>
@@ -172,8 +186,10 @@
         const wordSpacing = document.getElementById('wordSpacing');
         const fontSizeValue = document.getElementById('fontSizeValue');
         const lineHeightValue = document.getElementById('lineHeightValue');
+        const charsPerLineValue = document.getElementById('charsPerLineValue');
         const letterSpacingValue = document.getElementById('letterSpacingValue');
         const wordSpacingValue = document.getElementById('wordSpacingValue');
+        const textIndentValue = document.getElementById('textIndentValue');
 
         // Restore saved paragraph text, or fall back to the HTML default
         const STORAGE_KEY = 'spacingTextContent';
@@ -205,6 +221,12 @@
             lineHeightValue.textContent = lineHeight.value;
         });
 
+        // Update the sample paragraph's line length (ch ≈ one "0" wide)
+        charsPerLine.addEventListener('input', () => {
+            text.style.maxWidth = `${charsPerLine.value}ch`;
+            charsPerLineValue.textContent = charsPerLine.value;
+        });
+
         // Update letter-spacing and its displayed value
         letterSpacing.addEventListener('input', () => {
             text.style.letterSpacing = `${letterSpacing.value}em`;
@@ -215,6 +237,12 @@
         wordSpacing.addEventListener('input', () => {
             text.style.wordSpacing = `${wordSpacing.value}em`;
             wordSpacingValue.textContent = `${wordSpacing.value}em`;
+        });
+
+        // Update text-indent and its displayed value
+        textIndent.addEventListener('input', () => {
+            text.style.textIndent = `${textIndent.value}em`;
+            textIndentValue.textContent = `${textIndent.value}em`;
         });
 
         // Update font-kerning from the selected radio option
