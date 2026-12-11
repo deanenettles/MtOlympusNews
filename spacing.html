@@ -4,17 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spacing Control</title>
-    <meta name="description" content="Interactive control of font family, size, letter spacing, word spacing, line height, and font kerning.">
+    <meta name="description" content="Interactive control of font family, size, characters per line, letter spacing, word spacing, line height, and font kerning.">
     <style>
         /* Center page content vertically and stack sections */
     
         #wrapper {
             display: flex;
-            justify-content: center;
+            justify-content: top;
             align-items: center;
             min-height: 100vh;
             flex-direction: column;
             gap: 2rem;
+            padding:0 4rem;
         }
 
         /* Control panel layout */
@@ -67,6 +68,13 @@
             resize: vertical;
             font-family: system-ui, sans-serif;
             font-size: 0.9rem;
+            text-wrap: pretty;
+        }
+
+        #text {
+            max-width: 72ch;
+            margin: 0 auto;
+            text-wrap: pretty;
         }
 
         /* Radio options laid out in a row within the control group */
@@ -96,7 +104,7 @@
 </head>
 <body>
     <div id="wrapper">
-        <h1>Spacing control</h1>
+        <h1>Spacing Control</h1>
 
         <!-- Sample text updated live by the Textarea and typography controls -->
         <p id="text">Because many students are choosing or feel pressure to shift to learning and problem-solving with AI, in less than three years these technologies have driven major shifts in campus culture.</p>
@@ -137,6 +145,12 @@
                 <input type="range" id="charsPerLine" min="10" max="120" step="1" value="72">
             </label>
 
+
+            <!-- Line length of the sample paragraph, in ch (width of the "0" glyph) -->
+            <label>
+                Characters per Line: <span id="charsPerLineValue">72</span>
+                <input type="range" id="charsPerLine" min="10" max="120" step="1" value="72">
+            </label>
 
             <!-- Horizontal space between characters (in em) -->
             <label>
@@ -182,6 +196,7 @@
         const fontFamily = document.getElementById('fontFamily');
         const fontSize = document.getElementById('fontSize');
         const lineHeight = document.getElementById('lineHeight');
+        const charsPerLine = document.getElementById('charsPerLine');
         const letterSpacing = document.getElementById('letterSpacing');
         const wordSpacing = document.getElementById('wordSpacing');
         const fontSizeValue = document.getElementById('fontSizeValue');
